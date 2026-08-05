@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "0.1.0",
+  "project": {
+    "id": "demo-interview-clip",
+    "title": "Interview clip demo",
+    "version": 1,
+    "createdAt": "2026-07-29T00:00:00Z",
+    "conceptId": "question-hook-v1",
+    "platform": "douyin",
+    "objective": "knowledge discovery"
+  },
+  "rightsStatus": "PASS",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationMs": 15000,
+    "safeArea": {
+      "top": 160,
+      "right": 120,
+      "bottom": 320,
+      "left": 120
+    }
+  },
+  "assets": [
+    {
+      "id": "source-video",
+      "kind": "video",
+      "uri": "input/interview.mp4",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "rightsId": "rights-interview-001",
+      "aiGenerated": false
+    }
+  ],
+  "tracks": [
+    {
+      "id": "main-video",
+      "kind": "video",
+      "clips": [
+        {
+          "id": "hook-clip",
+          "assetId": "source-video",
+          "timelineInMs": 0,
+          "timelineOutMs": 3000,
+          "sourceInMs": 42000,
+          "sourceOutMs": 45000,
+          "volume": 1,
+          "crop": {
+            "x": 0.24,
+            "y": 0,
+            "width": 0.52,
+            "height": 1
+          },
+          "transition": "cut"
+        },
+        {
+          "id": "payoff-clip",
+          "assetId": "source-video",
+          "timelineInMs": 3000,
+          "timelineOutMs": 15000,
+          "sourceInMs": 61000,
+          "sourceOutMs": 73000,
+          "volume": 1,
+          "crop": {
+            "x": 0.24,
+            "y": 0,
+            "width": 0.52,
+            "height": 1
+          },
+          "transition": "cut"
+        }
+      ]
+    },
+    {
+      "id": "captions",
+      "kind": "caption",
+      "clips": [
+        {
+          "id": "caption-hook",
+          "timelineInMs": 0,
+          "timelineOutMs": 3000,
+          "text": "A clear question hook goes here.",
+          "style": {
+            "preset": "brand-primary",
+            "position": "lower-third"
+          }
+        }
+      ]
+    }
+  ],
+  "disclosure": {
+    "visibleAiLabel": false,
+    "metadataAiLabel": false,
+    "platformDisclosureRequired": false,
+    "contentId": "storycut-demo-interview-clip-v1"
+  },
+  "reproducibility": {
+    "tools": [
+      {
+        "name": "ffmpeg",
+        "version": "pin-at-render-time"
+      },
+      {
+        "name": "storycut",
+        "version": "0.1.0"
+      }
+    ],
+    "promptSummary": "Question hook followed by a standalone answer; no reference wording retained.",
+    "randomSeed": 42,
+    "renderCommand": "replace-with-the-exact-render-command"
+  }
+}

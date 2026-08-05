@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://storycut.example/schemas/storycut-manifest.schema.json",
+  "title": "StoryCut Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "project",
+    "rightsStatus",
+    "canvas",
+    "assets",
+    "tracks",
+    "reproducibility"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "0.1.0"
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "version", "createdAt"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "title": { "type": "string", "minLength": 1 },
+        "version": { "type": "integer", "minimum": 1 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "conceptId": { "type": "string" },
+        "platform": { "type": "string" },
+        "objective": { "type": "string" }
+      }
+    },
+    "rightsStatus": {
+      "enum": ["PASS", "CONDITIONAL", "BLOCKED"]
+    },
+    "canvas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height", "fps", "durationMs"],
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "fps": { "type": "number", "exclusiveMinimum": 0 },
+        "durationMs": { "type": "integer", "minimum": 1 },
+        "safeArea": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["top", "right", "bottom", "left"],
+          "properties": {
+            "top": { "type": "integer", "minimum": 0 },
+            "right": { "type": "integer", "minimum": 0 },
+            "bottom": { "type": "integer", "minimum": 0 },
+            "left": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "uri", "sha256", "rightsId", "aiGenerated"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "kind": {
+            "enum": ["video", "audio", "image", "font", "caption", "other"]
+          },
+          "uri": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+          "rightsId": { "type": "string", "minLength": 1 },
+          "aiGenerated": { "type": "boolean" },
+          "generator": { "type": "string" },
+          "expiresAt": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "tracks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "clips"],
+        "properties": {
+          "id": { "type": "string" },
+          "kind": { "enum": ["video", "audio", "caption", "graphic"] },
+          "clips": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/clip" }
+          }
+        }
+      }
+    },
+    "styleChoices": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "caption", "voice", "approval"],
+      "properties": {
+        "version": { "const": "0.1.0" },
+        "caption": { "$ref": "style-choices.schema.json#/$defs/captionStyle" },
+        "voice": { "$ref": "style-choices.schema.json#/$defs/voiceStyle" },
+        "approval": { "$ref": "style-choices.schema.json#/$defs/approval" }
+      }
+    },
+    "disclosure": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "visibleAiLabel": { "type": "boolean" },
+        "metadataAiLabel": { "type": "boolean" },
+        "platformDisclosureRequired": { "type": "boolean" },
+        "contentId": { "type": "string" }
+      }
+    },
+    "reproducibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tools", "renderCommand"],
+      "properties": {
+        "tools": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "version"],
+            "properties": {
+              "name": { "type": "string" },
+              "version": { "type": "string" },
+              "model": { "type": "string" },
+              "modelHash": { "type": "string" }
+            }
+          }
+        },
+        "promptSummary": { "type": "string" },
+        "randomSeed": { "type": "integer" },
+        "renderCommand": { "type": "string", "minLength": 1 },
+        "containerDigest": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "clip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "timelineInMs", "timelineOutMs"],
+      "properties": {
+        "id": { "type": "string" },
+        "assetId": { "type": "string" },
+        "timelineInMs": { "type": "integer", "minimum": 0 },
+        "timelineOutMs": { "type": "integer", "minimum": 1 },
+        "sourceInMs": { "type": "integer", "minimum": 0 },
+        "sourceOutMs": { "type": "integer", "minimum": 1 },
+        "text": { "type": "string" },
+        "volume": { "type": "number", "minimum": 0 },
+        "crop": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y", "width", "height"],
+          "properties": {
+            "x": { "type": "number" },
+            "y": { "type": "number" },
+            "width": { "type": "number", "exclusiveMinimum": 0 },
+            "height": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "transition": { "type": "string" },
+        "style": { "type": "object" }
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "version": "0.1.0",
+  "caption": {
+    "enabled": true,
+    "presetId": "brand-green",
+    "fontFamily": "PingFang SC",
+    "fontSizePx": 60,
+    "hookFontSizePx": 76,
+    "primaryColor": "#FFFFFF",
+    "highlightColor": "#52D273",
+    "outlineColor": "#171717",
+    "backgroundColor": "#183C2B99",
+    "outlineWidthPx": 5,
+    "position": "bottom",
+    "marginBottomPx": 320,
+    "maxLines": 2,
+    "charsPerLine": 14,
+    "wordHighlight": true,
+    "animation": {
+      "presetId": "pop-word",
+      "renderer": "auto",
+      "combineTokensWithinMs": 900,
+      "activeScale": 1.16,
+      "entryDurationMs": 160,
+      "exitDurationMs": 80,
+      "maxTokensPerPage": 6,
+      "tokenTimingSource": "tts",
+      "previewPath": "output/style-preview/pop-word.mp4"
+    }
+  },
+  "voice": {
+    "mode": "system-tts",
+    "provider": "macOS",
+    "voiceId": "Tingting",
+    "displayName": "婷婷",
+    "toneLabel": "自然亲切女声",
+    "rate": 1.12,
+    "pitchSemitones": 0,
+    "volumeDb": 0,
+    "aiGenerated": true
+  },
+  "approval": {
+    "status": "APPROVED",
+    "approvedBy": "user",
+    "approvedAt": "2026-07-29T12:00:00Z",
+    "previewPaths": ["output/style-preview/brand-green-tingting.mp4"]
+  }
+}

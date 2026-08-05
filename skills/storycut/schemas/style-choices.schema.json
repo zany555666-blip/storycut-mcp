@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://storycut.example/schemas/style-choices.schema.json",
+  "title": "StoryCut Style Choices",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "caption", "voice", "approval"],
+  "properties": {
+    "version": { "const": "0.1.0" },
+    "caption": { "$ref": "#/$defs/captionStyle" },
+    "voice": { "$ref": "#/$defs/voiceStyle" },
+    "approval": { "$ref": "#/$defs/approval" }
+  },
+  "$defs": {
+    "captionStyle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "presetId",
+        "fontFamily",
+        "fontSizePx",
+        "hookFontSizePx",
+        "primaryColor",
+        "highlightColor",
+        "outlineColor",
+        "outlineWidthPx",
+        "position",
+        "maxLines"
+      ],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "presetId": { "type": "string" },
+        "fontFamily": { "type": "string", "minLength": 1 },
+        "fontSizePx": { "type": "integer", "minimum": 12, "maximum": 240 },
+        "hookFontSizePx": { "type": "integer", "minimum": 12, "maximum": 300 },
+        "primaryColor": { "$ref": "#/$defs/color" },
+        "highlightColor": { "$ref": "#/$defs/color" },
+        "outlineColor": { "$ref": "#/$defs/color" },
+        "backgroundColor": { "$ref": "#/$defs/color" },
+        "outlineWidthPx": { "type": "number", "minimum": 0, "maximum": 20 },
+        "position": { "enum": ["top", "middle", "bottom", "custom"] },
+        "marginBottomPx": { "type": "integer", "minimum": 0 },
+        "anchorX": { "type": "number", "minimum": 0, "maximum": 1 },
+        "anchorY": { "type": "number", "minimum": 0, "maximum": 1 },
+        "maxLines": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "charsPerLine": { "type": "integer", "minimum": 4, "maximum": 40 },
+        "wordHighlight": { "type": "boolean" },
+        "animation": { "$ref": "#/$defs/captionAnimation" }
+      }
+    },
+    "captionAnimation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "presetId",
+        "renderer",
+        "combineTokensWithinMs",
+        "activeScale",
+        "entryDurationMs",
+        "exitDurationMs"
+      ],
+      "properties": {
+        "presetId": {
+          "enum": ["pop-word", "karaoke-sweep", "soft-rise", "static", "custom"]
+        },
+        "renderer": { "enum": ["remotion", "libass", "auto"] },
+        "combineTokensWithinMs": {
+          "type": "integer",
+          "minimum": 200,
+          "maximum": 4000
+        },
+        "activeScale": { "type": "number", "minimum": 1, "maximum": 1.5 },
+        "entryDurationMs": { "type": "integer", "minimum": 0, "maximum": 2000 },
+        "exitDurationMs": { "type": "integer", "minimum": 0, "maximum": 2000 },
+        "maxTokensPerPage": { "type": "integer", "minimum": 1, "maximum": 20 },
+        "tokenTimingSource": {
+          "enum": ["asr", "tts", "manual", "estimated"]
+        },
+        "previewPath": { "type": "string" }
+      }
+    },
+    "voiceStyle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "rate", "pitchSemitones", "volumeDb", "aiGenerated"],
+      "properties": {
+        "mode": {
+          "enum": [
+            "user-recording",
+            "original-audio",
+            "system-tts",
+            "provider-tts",
+            "authorized-brand-voice",
+            "none"
+          ]
+        },
+        "provider": { "type": "string" },
+        "voiceId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "toneLabel": { "type": "string" },
+        "rate": { "type": "number", "minimum": 0.5, "maximum": 2 },
+        "pitchSemitones": { "type": "number", "minimum": -12, "maximum": 12 },
+        "volumeDb": { "type": "number", "minimum": -60, "maximum": 12 },
+        "aiGenerated": { "type": "boolean" },
+        "consentId": { "type": "string" },
+        "sourceAssetId": { "type": "string" }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": { "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "approvedBy": { "enum": ["user", "user-delegated"] },
+        "approvedAt": { "type": "string", "format": "date-time" },
+        "previewPaths": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "color": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"
+    }
+  }
+}
